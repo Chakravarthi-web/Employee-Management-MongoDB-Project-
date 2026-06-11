@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Pulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <div class="bg-orb bg-orb-one"></div>
+    <div class="bg-orb bg-orb-two"></div>
+
+    <main class="shell">
+        <aside class="hero-panel">
+            <div class="brand-row">
+                <div class="brand-mark">EP</div>
+                <div>
+                    <p class="eyebrow">MongoDB Mongoose App</p>
+                    <h1>Employee Pulse</h1>
+                </div>
+            </div>
+
+            <p class="hero-copy">
+                A compact dashboard for managing employees, salary records, and department distribution from one clean workspace.
+            </p>
+
+            <div class="feature-list">
+                <div class="feature-card">
+                    <span>01</span>
+                    <p>Track employees with a live editable table.</p>
+                </div>
+                <div class="feature-card">
+                    <span>02</span>
+                    <p>Create and update records without leaving the page.</p>
+                </div>
+                <div class="feature-card">
+                    <span>03</span>
+                    <p>See department totals update from the API summary endpoint.</p>
+                </div>
+            </div>
+        </aside>
+
+        <section class="dashboard">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Operations dashboard</p>
+                    <h2>Manage employee data with a focused, modern UI</h2>
+                </div>
+                <button id="refreshBtn" class="ghost-btn" type="button">Refresh data</button>
+            </header>
+
+            <section class="stats-grid" id="statsGrid">
+                <article class="stat-card accent">
+                    <p>Total employees</p>
+                    <strong id="totalEmployees">0</strong>
+                    <span>All records from the API</span>
+                </article>
+                <article class="stat-card">
+                    <p>Top department</p>
+                    <strong id="topDepartment">-</strong>
+                    <span id="topDepartmentCount">No data yet</span>
+                </article>
+                <article class="stat-card">
+                    <p>Average salary</p>
+                    <strong id="averageSalary">₹0</strong>
+                    <span>Calculated from current employees</span>
+                </article>
+            </section>
+
+            <section class="content-grid">
+                <article class="panel form-panel">
+                    <div class="panel-head">
+                        <div>
+                            <p class="eyebrow">Employee form</p>
+                            <h3 id="formTitle">Add employee</h3>
+                        </div>
+                        <button id="resetBtn" class="text-btn" type="button">Clear</button>
+                    </div>
+
+                    <form id="employeeForm" class="employee-form">
+                        <input type="hidden" id="employeeId" />
+                        <label>
+                            <span>Name</span>
+                            <input id="name" type="text" placeholder="Alex Morgan" required />
+                        </label>
+                        <label>
+                            <span>Department</span>
+                            <input id="department" type="text" placeholder="Engineering" required />
+                        </label>
+                        <label>
+                            <span>Salary</span>
+                            <input id="salary" type="number" min="0" step="1" placeholder="75000" required />
+                        </label>
+
+                        <div class="form-actions">
+                            <button class="primary-btn" type="submit" id="submitBtn">Save employee</button>
+                            <p id="formHint" class="form-hint">Create a new record or select Edit on an existing employee.</p>
+                        </div>
+                    </form>
+                </article>
+
+                <article class="panel chart-panel">
+                    <div class="panel-head">
+                        <div>
+                            <p class="eyebrow">Department summary</p>
+                            <h3>Headcount by department</h3>
+                        </div>
+                    </div>
+                    <div id="departmentList" class="department-list"></div>
+                </article>
+            </section>
+
+            <section class="panel table-panel">
+                <div class="panel-head table-head">
+                    <div>
+                        <p class="eyebrow">Employee directory</p>
+                        <h3>Current records</h3>
+                    </div>
+                    <div class="table-tools">
+                        <input id="searchInput" type="search" placeholder="Search by name or department" />
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Department</th>
+                                <th>Salary</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeeTable"></tbody>
+                    </table>
+                </div>
+
+                <div id="emptyState" class="empty-state hidden">
+                    <h4>No employees yet</h4>
+                    <p>Add the first record using the form above.</p>
+                </div>
+            </section>
+
+            <p id="statusMessage" class="status-message" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
